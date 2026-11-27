@@ -1,0 +1,1750 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#7C5DFA" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Aventura Mágica" />
+  <title>Aventura Mágica — Aprender a Brincar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-grad-1: #FFF6FB;
+      --bg-grad-2: #EEF7FF;
+      --bg-grad-3: #FFFBEB;
+      --primary: #7C5DFA;
+      --primary-dark: #5B3FD9;
+      --pink: #FF6B9D;
+      --mint: #2EC4B6;
+      --sun: #FFB703;
+      --coral: #FF7B54;
+      --ink: #2B2640;
+      --muted: #6C648B;
+      --card: #FFFFFF;
+      --radius-lg: 28px;
+      --radius-md: 20px;
+      --radius-sm: 14px;
+      --shadow: 0 10px 28px rgba(92, 63, 217, 0.12);
+      --shadow-btn: 0 6px 0 rgba(43, 38, 64, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: 'Fredoka', 'Nunito', sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 14%, #FFE5F1 0%, transparent 38%),
+        radial-gradient(circle at 88% 18%, #DCEEFF 0%, transparent 40%),
+        radial-gradient(circle at 50% 92%, #FFF0C2 0%, transparent 45%),
+        linear-gradient(160deg, var(--bg-grad-1), var(--bg-grad-2) 55%, var(--bg-grad-3));
+      overflow-x: hidden;
+      padding-bottom: 36px;
+    }
+
+    .app-shell {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px 18px 40px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border: 2px solid rgba(255, 255, 255, 0.95);
+      border-radius: 999px;
+      padding: 10px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .child-badge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      background: #F6F2FF;
+      border: 2px solid #E2D9FF;
+      border-radius: 999px;
+      padding: 6px 14px 6px 8px;
+      transition: transform 0.15s ease;
+    }
+
+    .child-badge:active { transform: scale(0.97); }
+
+    .avatar-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #FFE2EE, #FFF1C9);
+      display: grid;
+      place-items: center;
+      font-size: 26px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+    }
+
+    .child-name-wrap {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .child-name-wrap strong {
+      font-size: 1.08rem;
+      color: var(--ink);
+    }
+
+    .child-name-wrap span {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 10px 15px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.14s ease, filter 0.14s ease;
+      box-shadow: 0 4px 0 rgba(0,0,0,0.1);
+    }
+
+    .pill-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0,0,0,0.1); }
+
+    .pill-stars {
+      background: #FFF4CC;
+      color: #8A5A00;
+      cursor: default;
+    }
+
+    .pill-stickers {
+      background: #E4FFF9;
+      color: #0E6B62;
+    }
+
+    .pill-install {
+      background: linear-gradient(135deg, var(--primary), #9B7BFF);
+      color: #fff;
+    }
+
+    .pill-parent {
+      background: #EFEAFF;
+      color: var(--primary-dark);
+    }
+
+    .icon-round {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 2px solid #ECE6FF;
+      background: #fff;
+      font-size: 1.15rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: var(--card);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      box-shadow: var(--shadow);
+      border: 3px solid #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "✨";
+      position: absolute;
+      right: 18px;
+      top: 12px;
+      font-size: 2rem;
+      opacity: 0.45;
+    }
+
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.55rem, 3.6vw, 2.2rem);
+      color: var(--ink);
+      line-height: 1.15;
+    }
+
+    .hero h1 span {
+      color: var(--pink);
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 1.05rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .hero-mascot {
+      font-size: clamp(3.4rem, 7vw, 4.8rem);
+      line-height: 1;
+      animation: floaty 3s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-8px) rotate(3deg); }
+    }
+
+    /* Worlds Grid */
+    .worlds-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    .world-card {
+      background: var(--card);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      border: 3px solid transparent;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      position: relative;
+    }
+
+    .world-card:hover { transform: translateY(-4px); }
+    .world-card:active { transform: scale(0.98); }
+
+    .world-letters { border-color: #FFD1E3; background: linear-gradient(180deg, #FFF8FB 0%, #FFFFFF 48%); }
+    .world-numbers { border-color: #C7F3EE; background: linear-gradient(180deg, #F2FFFD 0%, #FFFFFF 48%); }
+    .world-diff { border-color: #FFE5A3; background: linear-gradient(180deg, #FFFDF2 0%, #FFFFFF 48%); }
+
+    .world-icon {
+      width: 66px;
+      height: 66px;
+      border-radius: 22px;
+      display: grid;
+      place-items: center;
+      font-size: 2.2rem;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.07);
+    }
+
+    .world-letters .world-icon { background: #FFE3EE; }
+    .world-numbers .world-icon { background: #D7FAF5; }
+    .world-diff .world-icon { background: #FFF0C2; }
+
+    .world-card h2 {
+      margin: 0;
+      font-size: 1.38rem;
+      color: var(--ink);
+    }
+
+    .world-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+      line-height: 1.35;
+      font-weight: 500;
+    }
+
+    .world-tag {
+      align-self: flex-start;
+      margin-top: auto;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: #F4F1FF;
+      color: var(--primary-dark);
+    }
+
+    /* Game Stage */
+    .stage {
+      display: none;
+      background: var(--card);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px 28px;
+      box-shadow: var(--shadow);
+      border: 3px solid #FFFFFF;
+      animation: popIn 0.24s ease;
+    }
+
+    .stage.active { display: block; }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.97); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .stage-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 2px dashed #EFEAFF;
+    }
+
+    .back-btn {
+      border: none;
+      background: #F3EFFF;
+      color: var(--primary-dark);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 10px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .speak-btn {
+      border: none;
+      background: linear-gradient(135deg, #FF7BA8, #FF5C8D);
+      color: #fff;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 10px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 5px 0 #D63E6D;
+    }
+
+    .speak-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #D63E6D; }
+
+    .prompt-box {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .prompt-title {
+      font-size: clamp(1.35rem, 3vw, 1.8rem);
+      font-weight: 700;
+      margin: 0 0 8px;
+      color: var(--ink);
+    }
+
+    .prompt-sub {
+      font-size: 1rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* Visual Cue */
+    .big-clue {
+      font-size: clamp(3.6rem, 9vw, 5.2rem);
+      line-height: 1.15;
+      margin: 10px auto 18px;
+      padding: 14px 26px;
+      background: #FAF8FF;
+      border: 3px solid #E9E2FF;
+      border-radius: 26px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      min-width: 150px;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 14px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .choice-btn {
+      background: #FFFFFF;
+      border: 3px solid #E6E0FF;
+      border-radius: 22px;
+      padding: 16px 12px;
+      font-family: inherit;
+      font-size: clamp(1.5rem, 3.8vw, 2.2rem);
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      box-shadow: 0 6px 0 #E6E0FF;
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-height: 92px;
+    }
+
+    .choice-btn small {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .choice-btn:hover { transform: translateY(-3px); border-color: var(--primary); }
+    .choice-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #E6E0FF; }
+
+    .choice-btn.correct {
+      background: #D9FFF0;
+      border-color: #18B877;
+      box-shadow: 0 6px 0 #18B877;
+      color: #095C3A;
+    }
+
+    .choice-btn.wrong {
+      background: #FFF0F3;
+      border-color: #FF758F;
+      animation: wiggle 0.35s ease;
+    }
+
+    @keyframes wiggle {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-7px); }
+      75% { transform: translateX(7px); }
+    }
+
+    /* Word Builder */
+    .word-slots {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 14px 0 20px;
+    }
+
+    .slot {
+      width: 58px;
+      height: 66px;
+      border-radius: 18px;
+      border: 3px dashed #B9A8FF;
+      background: #FAF8FF;
+      display: grid;
+      place-items: center;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .slot.filled {
+      border-style: solid;
+      background: #EDE7FF;
+      border-color: var(--primary);
+    }
+
+    /* Counting Items */
+    .count-arena {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      background: #F4FFF9;
+      border: 3px solid #C6F3E0;
+      border-radius: 24px;
+      padding: 18px;
+      max-width: 640px;
+      margin: 0 auto 20px;
+    }
+
+    .count-item {
+      width: 64px;
+      height: 64px;
+      border-radius: 20px;
+      background: #fff;
+      border: 2px solid #BCE9D6;
+      font-size: 2.1rem;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.14s ease;
+    }
+
+    .count-item.counted {
+      background: #FFF3C4;
+      border-color: var(--sun);
+      transform: scale(1.06);
+    }
+
+    .count-item.counted::after {
+      content: "✓";
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #18B877;
+      color: #fff;
+      font-size: 0.8rem;
+      display: grid;
+      place-items: center;
+    }
+
+    /* Spot the Difference Scenes */
+    .diff-boards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      max-width: 760px;
+      margin: 0 auto 14px;
+    }
+
+    .diff-panel {
+      background: linear-gradient(180deg, #D9F2FF 0%, #E8FBE8 65%, #DDF5C8 100%);
+      border: 3px solid #BCE3FF;
+      border-radius: 24px;
+      padding: 16px;
+      position: relative;
+    }
+
+    .diff-panel-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #3E5C76;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .diff-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .diff-cell {
+      aspect-ratio: 1;
+      background: rgba(255, 255, 255, 0.86);
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      font-size: clamp(2rem, 5vw, 2.7rem);
+      cursor: pointer;
+      border: 2px solid rgba(255,255,255,0.9);
+      position: relative;
+      transition: transform 0.14s ease;
+    }
+
+    .diff-cell:active { transform: scale(0.94); }
+
+    .diff-cell.found {
+      background: #D8FFF0;
+      border-color: #18B877;
+      box-shadow: inset 0 0 0 3px #18B877;
+    }
+
+    .diff-cell.found::after {
+      content: "⭐";
+      position: absolute;
+      top: 4px;
+      right: 6px;
+      font-size: 1rem;
+    }
+
+    .diff-progress {
+      text-align: center;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-top: 8px;
+    }
+
+    /* Feedback Banner */
+    .feedback-bar {
+      margin-top: 20px;
+      min-height: 54px;
+      border-radius: 20px;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 1.12rem;
+      font-weight: 700;
+      text-align: center;
+      background: #F7F5FF;
+      color: var(--muted);
+    }
+
+    .feedback-bar.good {
+      background: #D9FFF0;
+      color: #085E3C;
+    }
+
+    .feedback-bar.try-again {
+      background: #FFF4D6;
+      color: #7D5200;
+    }
+
+    .next-btn {
+      border: none;
+      background: linear-gradient(135deg, #2EC4B6, #1BA699);
+      color: #fff;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 10px 20px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #127A70;
+      display: none;
+    }
+
+    .next-btn.show { display: inline-flex; align-items: center; gap: 6px; }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(34, 27, 61, 0.55);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: #fff;
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      width: 100%;
+      max-width: 500px;
+      max-height: 88dvh;
+      overflow-y: auto;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+      animation: popIn 0.2s ease;
+    }
+
+    .modal-card h3 {
+      margin: 0 0 10px;
+      font-size: 1.45rem;
+    }
+
+    .field-label {
+      display: block;
+      font-weight: 700;
+      margin: 12px 0 6px;
+      color: var(--ink);
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 2px solid #D9D1FF;
+      font-family: inherit;
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .avatar-picker {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .avatar-opt {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      border: 2px solid #E5E0FF;
+      background: #FAF8FF;
+      font-size: 1.8rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .avatar-opt.selected {
+      border-color: var(--primary);
+      background: #EAE3FF;
+      transform: scale(1.08);
+    }
+
+    .sticker-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .sticker-slot {
+      background: #F8F6FF;
+      border: 2px dashed #D6CEFF;
+      border-radius: 18px;
+      padding: 12px 6px;
+      text-align: center;
+      font-size: 2rem;
+    }
+
+    .sticker-slot.unlocked {
+      background: #FFF9E2;
+      border-style: solid;
+      border-color: var(--sun);
+    }
+
+    .sticker-slot small {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .stat-box {
+      background: #F7F5FF;
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .bar-track {
+      height: 12px;
+      background: #E2DCFA;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--pink));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .primary-btn {
+      width: 100%;
+      margin-top: 14px;
+      border: none;
+      border-radius: 18px;
+      padding: 13px 18px;
+      background: linear-gradient(135deg, var(--primary), #9272FF);
+      color: #fff;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 5px 0 var(--primary-dark);
+    }
+
+    .secondary-btn {
+      width: 100%;
+      margin-top: 8px;
+      border: 2px solid #DDD6FE;
+      border-radius: 18px;
+      padding: 10px 16px;
+      background: #fff;
+      color: var(--primary-dark);
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-close-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .x-btn {
+      border: none;
+      background: #F3F0FF;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .confetti-piece {
+      position: fixed;
+      top: -20px;
+      width: 12px;
+      height: 12px;
+      border-radius: 4px;
+      z-index: 90;
+      pointer-events: none;
+      animation: fall 1.5s linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(105dvh) rotate(540deg);
+        opacity: 0;
+      }
+    }
+
+    .install-steps {
+      padding-left: 18px;
+      color: var(--ink);
+      line-height: 1.55;
+      font-size: 0.98rem;
+    }
+
+    .install-steps li { margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="child-badge" onclick="openProfileModal()" title="Editar perfil">
+        <div class="avatar-circle" id="topAvatar">🦄</div>
+        <div class="child-name-wrap">
+          <strong id="topName">Aventura Mágica</strong>
+          <span>Toca para mudar ✏️</span>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <div class="pill-btn pill-stars">⭐ <span id="starCount">0</span></div>
+        <button class="pill-btn pill-stickers" onclick="openStickersModal()">🌈 Autocolantes</button>
+        <button class="pill-btn pill-install" id="installBtn" onclick="handleInstallClick()">📲 Instalar App</button>
+        <button class="pill-btn pill-parent" onclick="openParentGate()">🔒 Pais</button>
+        <button class="icon-round" id="soundToggleBtn" onclick="toggleSound()" title="Som">🔊</button>
+      </div>
+    </header>
+
+    <!-- Home View -->
+    <main id="homeView">
+      <section class="hero">
+        <div>
+          <h1>Olá, <span id="heroName">Princesa</span>! ✨</h1>
+          <p id="heroSub">Escolhe um mundo mágico para brincar, contar, descobrir letras e encontrar diferenças!</p>
+        </div>
+        <div class="hero-mascot" id="heroMascot">🦄</div>
+      </section>
+
+      <section class="worlds-grid">
+        <button class="world-card world-letters" onclick="startWorld('letters')">
+          <div class="world-icon">🔤</div>
+          <h2>Mundo das Letras</h2>
+          <p>Descobre com que letra começa cada desenho e forma o teu nome e palavras mágicas.</p>
+          <span class="world-tag">Letras • Sons • Nome</span>
+        </button>
+
+        <button class="world-card world-numbers" onclick="startWorld('numbers')">
+          <div class="world-icon">🔢</div>
+          <h2>Mundo dos Números</h2>
+          <p>Conta com o dedo, junta estrelinhas e descobre que número vem a seguir.</p>
+          <span class="world-tag">Contar • Somas • Sequências</span>
+        </button>
+
+        <button class="world-card world-diff" onclick="startWorld('diff')">
+          <div class="world-icon">🔍</div>
+          <h2>Olho de Lince</h2>
+          <p>Encontra as 3 diferenças entre os quadros e descobre quem é diferente.</p>
+          <span class="world-tag">Diferenças • Atenção</span>
+        </button>
+      </section>
+    </main>
+
+    <!-- Game Stage -->
+    <section class="stage" id="gameStage">
+      <div class="stage-header">
+        <button class="back-btn" onclick="goHome()">🏠 Início</button>
+        <div id="roundIndicator" style="font-weight:700; color:var(--muted);">Atividade 1</div>
+        <button class="speak-btn" onclick="speakCurrentPrompt()">🔊 Ouvir</button>
+      </div>
+
+      <div id="gameContent"></div>
+
+      <div class="feedback-bar" id="feedbackBar">
+        <span id="feedbackText">Toca na tua resposta com calma!</span>
+        <button class="next-btn" id="nextRoundBtn" onclick="nextRound()">Continuar ➡️</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Profile Modal -->
+  <div class="modal-backdrop" id="profileModal">
+    <div class="modal-card">
+      <div class="modal-close-row">
+        <h3>✨ Perfil da Criança</h3>
+        <button class="x-btn" onclick="closeModal('profileModal')">✕</button>
+      </div>
+      <label class="field-label" for="childNameInput">Como se chama?</label>
+      <input class="text-input" id="childNameInput" type="text" maxlength="18" placeholder="Ex: Leonor, Matilde, Bia..." />
+
+      <label class="field-label">Escolhe o amigo favorito:</label>
+      <div class="avatar-picker" id="avatarPicker"></div>
+
+      <button class="primary-btn" onclick="saveProfile()">Guardar e Continuar 🎉</button>
+    </div>
+  </div>
+
+  <!-- Stickers Modal -->
+  <div class="modal-backdrop" id="stickersModal">
+    <div class="modal-card">
+      <div class="modal-close-row">
+        <h3>🌈 Caderno de Autocolantes</h3>
+        <button class="x-btn" onclick="closeModal('stickersModal')">✕</button>
+      </div>
+      <p style="margin:0; color:var(--muted);">Ganha estrelas a jogar para desbloquear novos autocolantes mágicos!</p>
+      <div class="sticker-grid" id="stickerGrid"></div>
+    </div>
+  </div>
+
+  <!-- Parent Gate & Dashboard Modal -->
+  <div class="modal-backdrop" id="parentModal">
+    <div class="modal-card">
+      <div class="modal-close-row">
+        <h3 id="parentModalTitle">🔒 Área dos Pais</h3>
+        <button class="x-btn" onclick="closeModal('parentModal')">✕</button>
+      </div>
+
+      <div id="parentGateView">
+        <p style="color:var(--muted); margin-top:4px;">Para abrir o painel de progresso, resolve esta conta rápida:</p>
+        <div style="font-size:1.5rem; font-weight:700; text-align:center; margin:12px 0;" id="gateQuestion">7 + 6 = ?</div>
+        <input class="text-input" id="gateAnswerInput" type="number" inputmode="numeric" placeholder="Escreve o resultado" />
+        <button class="primary-btn" onclick="verifyParentGate()">Entrar</button>
+      </div>
+
+      <div id="parentStatsView" style="display:none;">
+        <div class="stat-box">
+          <div class="stat-row"><span>🔤 Letras e Palavras</span><span id="statLetters">0%</span></div>
+          <div class="bar-track"><div class="bar-fill" id="barLetters" style="width:0%"></div></div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-row"><span>🔢 Números e Contagem</span><span id="statNumbers">0%</span></div>
+          <div class="bar-track"><div class="bar-fill" id="barNumbers" style="width:0%"></div></div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-row"><span>🔍 Atenção e Diferenças</span><span id="statDiff">0%</span></div>
+          <div class="bar-track"><div class="bar-fill" id="barDiff" style="width:0%"></div></div>
+        </div>
+
+        <button class="secondary-btn" onclick="openProfileModal()">✏️ Editar Nome ou Amigo</button>
+        <button class="secondary-btn" onclick="resetProgressConfirm()">🔄 Repor Progresso e Estrelas</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Install Instructions Modal -->
+  <div class="modal-backdrop" id="installModal">
+    <div class="modal-card">
+      <div class="modal-close-row">
+        <h3>📲 Instalar Aventura Mágica</h3>
+        <button class="x-btn" onclick="closeModal('installModal')">✕</button>
+      </div>
+      <p style="color:var(--muted); margin-top:4px;">Podes colocar esta aplicação no ecrã inicial do tablet, telemóvel ou computador:</p>
+      <ul class="install-steps">
+        <li><strong>No iPad ou iPhone (Safari):</strong> Toca no botão de <strong>Partilhar</strong> (quadrado com seta para cima) e escolhe <strong>Adicionar ao Ecrã Principal</strong>.</li>
+        <li><strong>No Android ou Chrome:</strong> Abre o menu <strong>⋮</strong> (três pontos) e toca em <strong>Instalar aplicação</strong> ou <strong>Adicionar ao ecrã principal</strong>.</li>
+        <li><strong>Nota:</strong> Se abriste o ficheiro diretamente do computador, alojá-lo num servidor simples ou no <strong>GitHub Pages</strong> faz a instalação funcionar como app nativa em qualquer dispositivo.</li>
+      </ul>
+      <button class="primary-btn" onclick="closeModal('installModal')">Percebido!</button>
+    </div>
+  </div>
+
+  <script>
+    // --- PWA Manifest & Service Worker Injection (works over http/https/GitHub Pages) ---
+    (function setupPWA() {
+      const iconSvg = encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="44" fill="#7C5DFA"/><circle cx="96" cy="96" r="64" fill="#FFF6FB"/><text x="96" y="122" font-size="80" text-anchor="middle">🦄</text></svg>`);
+      const manifest = {
+        name: "Aventura Mágica — Jogos Educativos",
+        short_name: "Aventura Mágica",
+        start_url: ".",
+        display: "standalone",
+        background_color: "#FFF6FB",
+        theme_color: "#7C5DFA",
+        icons: [{ src: `data:image/svg+xml,${iconSvg}`, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" }]
+      };
+      const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+      const link = document.createElement("link");
+      link.rel = "manifest";
+      link.href = URL.createObjectURL(blob);
+      document.head.appendChild(link);
+
+      if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+        const swCode = `
+          const CACHE = "aventura-magica-v1";
+          self.addEventListener("install", e => {
+            e.waitUntil(caches.open(CACHE).then(c => c.addAll(["./"])));
+            self.skipWaiting();
+          });
+          self.addEventListener("fetch", e => {
+            if (e.request.method !== "GET") return;
+            e.respondWith(
+              caches.match(e.request).then(cached => cached || fetch(e.request).then(res => {
+                const copy = res.clone();
+                caches.open(CACHE).then(c => c.put(e.request, copy));
+                return res;
+              }).catch(() => cached))
+            );
+          });
+        `;
+        const swBlob = new Blob([swCode], { type: "application/javascript" });
+        navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+      }
+    })();
+
+    // --- State Management ---
+    const AVATARS = ["🦄", "🦊", "🐱", "🐰", "🐼", "⭐", "🦋", "🐢"];
+    const STICKERS = [
+      { id: "s1", icon: "🦄", name: "Unicórnio", cost: 2 },
+      { id: "s2", icon: "🌈", name: "Arco-Íris", cost: 4 },
+      { id: "s3", icon: "👑", name: "Coroa", cost: 6 },
+      { id: "s4", icon: "🧁", name: "Queque", cost: 8 },
+      { id: "s5", icon: "🦋", name: "Borboleta", cost: 10 },
+      { id: "s6", icon: "🚀", name: "Foguetão", cost: 13 },
+      { id: "s7", icon: "🏰", name: "Castelo", cost: 16 },
+      { id: "s8", icon: "💎", name: "Diamante", cost: 20 }
+    ];
+
+    const DEFAULT_STATE = {
+      name: "",
+      avatar: "🦄",
+      stars: 0,
+      sound: true,
+      stats: {
+        letters: { right: 0, tries: 0 },
+        numbers: { right: 0, tries: 0 },
+        diff: { right: 0, tries: 0 }
+      }
+    };
+
+    let state = loadState();
+    let deferredInstallPrompt = null;
+    let currentWorld = null;
+    let currentRoundData = null;
+    let currentPromptText = "";
+    let roundSolved = false;
+    let roundCount = 0;
+    let gateExpectedAnswer = 0;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem("aventura_magica_state_v1");
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(DEFAULT_STATE),
+          ...parsed,
+          stats: {
+            ...structuredClone(DEFAULT_STATE.stats),
+            ...(parsed.stats || {})
+          }
+        };
+      } catch {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem("aventura_magica_state_v1", JSON.stringify(state));
+      renderHeader();
+    }
+
+    function renderHeader() {
+      const displayName = state.name ? state.name.trim() : "Princesa";
+      document.getElementById("topAvatar").textContent = state.avatar;
+      document.getElementById("heroMascot").textContent = state.avatar;
+      document.getElementById("topName").textContent = state.name ? state.name.trim() : "Aventura Mágica";
+      document.getElementById("heroName").textContent = displayName;
+      document.getElementById("starCount").textContent = state.stars;
+      document.getElementById("soundToggleBtn").textContent = state.sound ? "🔊" : "🔇";
+    }
+
+    // --- Sound & Speech (PT-PT friendly) ---
+    function toggleSound() {
+      state.sound = !state.sound;
+      saveState();
+      if (state.sound) playTone("chime");
+    }
+
+    function playTone(kind) {
+      if (!state.sound) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = ctx.currentTime;
+        const notes = kind === "win" ? [523.25, 659.25, 783.99, 1046.5]
+          : kind === "chime" ? [587.33, 880]
+          : [330, 277.18];
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = kind === "soft" ? "sine" : "triangle";
+          osc.frequency.setValueAtTime(freq, now + idx * 0.11);
+          gain.gain.setValueAtTime(0.14, now + idx * 0.11);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.11 + 0.25);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * 0.11);
+          osc.stop(now + idx * 0.11 + 0.26);
+        });
+      } catch {}
+    }
+
+    function speak(text) {
+      currentPromptText = text;
+      if (!state.sound || !("speechSynthesis" in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        const voices = window.speechSynthesis.getVoices();
+        const ptVoice = voices.find(v => v.lang === "pt-PT") || voices.find(v => v.lang && v.lang.startsWith("pt"));
+        if (ptVoice) utter.voice = ptVoice;
+        utter.lang = "pt-PT";
+        utter.rate = 0.94;
+        utter.pitch = 1.12;
+        window.speechSynthesis.speak(utter);
+      } catch {}
+    }
+
+    function speakCurrentPrompt() {
+      if (currentPromptText) speak(currentPromptText);
+    }
+
+    function launchConfetti() {
+      const colors = ["#FF6B9D", "#7C5DFA", "#2EC4B6", "#FFB703", "#FF7B54"];
+      for (let i = 0; i < 24; i++) {
+        const piece = document.createElement("div");
+        piece.className = "confetti-piece";
+        piece.style.left = Math.random() * 100 + "vw";
+        piece.style.background = colors[i % colors.length];
+        piece.style.animationDuration = (1.1 + Math.random() * 0.8) + "s";
+        piece.style.animationDelay = (Math.random() * 0.25) + "s";
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 2100);
+      }
+    }
+
+    // --- Navigation & Modals ---
+    function startWorld(world) {
+      currentWorld = world;
+      roundCount = 0;
+      document.getElementById("homeView").style.display = "none";
+      document.getElementById("gameStage").classList.add("active");
+      nextRound();
+    }
+
+    function goHome() {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      document.getElementById("gameStage").classList.remove("active");
+      document.getElementById("homeView").style.display = "block";
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function openProfileModal() {
+      document.getElementById("childNameInput").value = state.name || "";
+      const picker = document.getElementById("avatarPicker");
+      picker.innerHTML = "";
+      AVATARS.forEach(av => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "avatar-opt" + (av === state.avatar ? " selected" : "");
+        btn.textContent = av;
+        btn.onclick = () => {
+          document.querySelectorAll(".avatar-opt").forEach(el => el.classList.remove("selected"));
+          btn.classList.add("selected");
+          state.avatar = av;
+        };
+        picker.appendChild(btn);
+      });
+      openModal("profileModal");
+    }
+
+    function saveProfile() {
+      const val = document.getElementById("childNameInput").value.trim();
+      state.name = val;
+      saveState();
+      closeModal("profileModal");
+      playTone("win");
+      const msg = val ? `Olá, ${val}! Que aventura gira!` : "Perfil guardado!";
+      speak(msg);
+    }
+
+    function openStickersModal() {
+      const grid = document.getElementById("stickerGrid");
+      grid.innerHTML = "";
+      STICKERS.forEach(st => {
+        const unlocked = state.stars >= st.cost;
+        const div = document.createElement("div");
+        div.className = "sticker-slot" + (unlocked ? " unlocked" : "");
+        div.innerHTML = `
+          <div>${unlocked ? st.icon : "🔒"}</div>
+          <div><strong>${st.name}</strong></div>
+          <small>${unlocked ? "Conquistado!" : `${st.cost} ⭐`}</small>
+        `;
+        grid.appendChild(div);
+      });
+      openModal("stickersModal");
+    }
+
+    // --- Parent Gate & Stats ---
+    function openParentGate() {
+      const a = Math.floor(Math.random() * 6) + 4;
+      const b = Math.floor(Math.random() * 6) + 3;
+      gateExpectedAnswer = a + b;
+      document.getElementById("gateQuestion").textContent = `${a} + ${b} = ?`;
+      document.getElementById("gateAnswerInput").value = "";
+      document.getElementById("parentGateView").style.display = "block";
+      document.getElementById("parentStatsView").style.display = "none";
+      document.getElementById("parentModalTitle").textContent = "🔒 Área dos Pais";
+      openModal("parentModal");
+    }
+
+    function verifyParentGate() {
+      const ans = Number(document.getElementById("gateAnswerInput").value);
+      if (ans !== gateExpectedAnswer) {
+        alert("Resposta incorreta. Tenta novamente!");
+        return;
+      }
+      document.getElementById("parentGateView").style.display = "none";
+      document.getElementById("parentStatsView").style.display = "block";
+      document.getElementById("parentModalTitle").textContent = "📊 Progresso Escolar";
+
+      const calcPct = (obj) => obj.tries ? Math.round((obj.right / obj.tries) * 100) : 0;
+      const pL = calcPct(state.stats.letters);
+      const pN = calcPct(state.stats.numbers);
+      const pD = calcPct(state.stats.diff);
+
+      document.getElementById("statLetters").textContent = `${pL}% (${state.stats.letters.right}/${state.stats.letters.tries})`;
+      document.getElementById("barLetters").style.width = pL + "%";
+
+      document.getElementById("statNumbers").textContent = `${pN}% (${state.stats.numbers.right}/${state.stats.numbers.tries})`;
+      document.getElementById("barNumbers").style.width = pN + "%";
+
+      document.getElementById("statDiff").textContent = `${pD}% (${state.stats.diff.right}/${state.stats.diff.tries})`;
+      document.getElementById("barDiff").style.width = pD + "%";
+    }
+
+    function resetProgressConfirm() {
+      if (confirm("Queres mesmo repor as estrelas e o progresso?")) {
+        const keepName = state.name;
+        const keepAvatar = state.avatar;
+        state = structuredClone(DEFAULT_STATE);
+        state.name = keepName;
+        state.avatar = keepAvatar;
+        saveState();
+        closeModal("parentModal");
+      }
+    }
+
+    // --- PWA Install ---
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+    });
+
+    function handleInstallClick() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        deferredInstallPrompt.userChoice.then(() => {
+          deferredInstallPrompt = null;
+        });
+      } else {
+        openModal("installModal");
+      }
+    }
+
+    // --- Learning Activities Content ---
+    const WORD_BANK = [
+      { word: "SOL", emoji: "☀️", hint: "Brilha no céu de dia" },
+      { word: "LUA", emoji: "🌙", hint: "Aparece à noite" },
+      { word: "GATO", emoji: "🐱", hint: "Faz miau" },
+      { word: "CASA", emoji: "🏠", hint: "Onde moramos" },
+      { word: "BOLA", emoji: "⚽", hint: "Redonda para chutar" },
+      { word: "FLOR", emoji: "🌸", hint: "Cheira bem no jardim" },
+      { word: "PATO", emoji: "🦆", hint: "Nada no lago e faz quá" },
+      { word: "UVA", emoji: "🍇", hint: "Fruta pequenina e doce" }
+    ];
+
+    const ALL_LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+    const COUNT_EMOJIS = ["🍓", "⭐", "🦋", "🧁", "🐢", "🍎"];
+
+    const DIFF_SCENES = [
+      {
+        title: "Encontra as 3 diferenças no jardim!",
+        base: ["☀️", "🌳", "🦋", "🌸", "🐱", "🍓", "🍄", "🐢", "🌼"],
+        diffs: [
+          { idx: 0, alt: "🌈" },
+          { idx: 4, alt: "🐶" },
+          { idx: 5, alt: "🍎" }
+        ]
+      },
+      {
+        title: "Descobre o que mudou na festa!",
+        base: ["🎈", "🎂", "🎁", "⭐", "🦄", "🍭", "🎵", "🧁", "🎀"],
+        diffs: [
+          { idx: 1, alt: "🍕" },
+          { idx: 4, alt: "🐼" },
+          { idx: 8, alt: "👑" }
+        ]
+      },
+      {
+        title: "Olhos bem abertos no mar e no céu!",
+        base: ["🐠", "🐙", "🦀", "⭐", "⛵", "🐚", "🐳", "🌞", "🏝️"],
+        diffs: [
+          { idx: 2, alt: "🐢" },
+          { idx: 4, alt: "🚀" },
+          { idx: 7, alt: "🌙" }
+        ]
+      }
+    ];
+
+    const ODD_ONE_OUT = [
+      { prompt: "Qual é que não é um animal?", items: ["🐶", "🐱", "🥕", "🐰"], answer: 2 },
+      { prompt: "Qual é que não é uma fruta?", items: ["🍌", "🍓", "🚗", "🍎"], answer: 2 },
+      { prompt: "Qual é que é diferente de todos?", items: ["❤️", "❤️", "⭐", "❤️"], answer: 2 },
+      { prompt: "Qual é que voa no céu?", items: ["🐢", "🦋", "🐟", "🦀"], answer: 1 }
+    ];
+
+    function pickRandom(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function nextRound() {
+      roundCount++;
+      roundSolved = false;
+      document.getElementById("roundIndicator").textContent = `Atividade ${roundCount}`;
+      const fb = document.getElementById("feedbackBar");
+      fb.className = "feedback-bar";
+      document.getElementById("feedbackText").textContent = "Escolhe a tua resposta!";
+      document.getElementById("nextRoundBtn").classList.remove("show");
+
+      if (currentWorld === "letters") renderLettersRound();
+      else if (currentWorld === "numbers") renderNumbersRound();
+      else if (currentWorld === "diff") renderDiffRound();
+    }
+
+    function setFeedback(msg, type = "") {
+      const fb = document.getElementById("feedbackBar");
+      fb.className = "feedback-bar " + type;
+      document.getElementById("feedbackText").textContent = msg;
+    }
+
+    function rewardSuccess(worldKey, praiseText) {
+      if (roundSolved) return;
+      roundSolved = true;
+      state.stars += 1;
+      state.stats[worldKey].right += 1;
+      saveState();
+      playTone("win");
+      launchConfetti();
+      const child = state.name ? state.name.trim() : "campeã";
+      const fullPraise = praiseText || `Muito bem, ${child}! Ganhaste uma estrela!`;
+      setFeedback(`🌟 ${fullPraise}`, "good");
+      document.getElementById("nextRoundBtn").classList.add("show");
+      speak(fullPraise);
+    }
+
+    function recordAttempt(worldKey) {
+      if (!roundSolved) {
+        state.stats[worldKey].tries += 1;
+        saveState();
+      }
+    }
+
+    function handleWrongChoice(btn, worldKey) {
+      if (roundSolved) return;
+      recordAttempt(worldKey);
+      btn.classList.add("wrong");
+      playTone("soft");
+      const msg = "Quase! Tenta outra vez com calma.";
+      setFeedback(`💛 ${msg}`, "try-again");
+      speak(msg);
+      setTimeout(() => btn.classList.remove("wrong"), 400);
+    }
+
+    // --- World 1: Letters ---
+    function renderLettersRound() {
+      const cleanName = (state.name || "").replace(/[^A-Za-zÀ-ÿ]/g, "").toUpperCase();
+      const mode = (cleanName.length >= 2 && cleanName.length <= 7 && roundCount % 2 === 0) ? "name" : "startLetter";
+      const container = document.getElementById("gameContent");
+
+      if (mode === "name") {
+        const targetLetters = cleanName.split("");
+        let builtIndex = 0;
+        const pool = shuffle([...targetLetters, ...shuffle(ALL_LETTERS).slice(0, 3)]);
+        const prompt = `Vamos escrever o teu nome, ${state.name.trim()}! Toca nas letras pela ordem certa.`;
+        speak(prompt);
+
+        container.innerHTML = `
+          <div class="prompt-box">
+            <h2 class="prompt-title">Escreve o teu nome ✨</h2>
+            <p class="prompt-sub">Toca nas letras na ordem correta</p>
+          </div>
+          <div class="word-slots" id="nameSlots">
+            ${targetLetters.map(() => `<div class="slot">_</div>`).join("")}
+          </div>
+          <div class="options-grid" id="letterPool"></div>
+        `;
+
+        const poolEl = document.getElementById("letterPool");
+        pool.forEach(ch => {
+          const btn = document.createElement("button");
+          btn.className = "choice-btn";
+          btn.textContent = ch;
+          btn.onclick = () => {
+            if (roundSolved) return;
+            recordAttempt("letters");
+            if (ch === targetLetters[builtIndex]) {
+              const slots = document.querySelectorAll("#nameSlots .slot");
+              slots[builtIndex].textContent = ch;
+              slots[builtIndex].classList.add("filled");
+              playTone("chime");
+              speak(ch);
+              builtIndex++;
+              if (builtIndex === targetLetters.length) {
+                rewardSuccess("letters", `Conseguiste escrever ${cleanName}! Que orgulho!`);
+              }
+            } else {
+              handleWrongChoice(btn, "letters");
+            }
+          };
+          poolEl.appendChild(btn);
+        });
+        return;
+      }
+
+      const item = pickRandom(WORD_BANK);
+      const firstLetter = item.word[0];
+      const distractors = shuffle(ALL_LETTERS.filter(l => l !== firstLetter)).slice(0, 3);
+      const choices = shuffle([firstLetter, ...distractors]);
+      const prompt = `Com que letra começa ${item.word}? ${item.hint}.`;
+      speak(prompt);
+
+      container.innerHTML = `
+        <div class="prompt-box">
+          <h2 class="prompt-title">Com que letra começa?</h2>
+          <p class="prompt-sub">${item.hint}</p>
+          <div class="big-clue"><span>${item.emoji}</span><span style="font-size:2rem; font-weight:700;">${item.word}</span></div>
+        </div>
+        <div class="options-grid" id="letterChoices"></div>
+      `;
+
+      const grid = document.getElementById("letterChoices");
+      choices.forEach(ch => {
+        const btn = document.createElement("button");
+        btn.className = "choice-btn";
+        btn.textContent = ch;
+        btn.onclick = () => {
+          if (roundSolved) return;
+          recordAttempt("letters");
+          if (ch === firstLetter) {
+            btn.classList.add("correct");
+            rewardSuccess("letters", `Isso mesmo! ${item.word} começa pela letra ${ch}!`);
+          } else {
+            handleWrongChoice(btn, "letters");
+          }
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    // --- World 2: Numbers ---
+    function renderNumbersRound() {
+      const subMode = roundCount % 3;
+      const container = document.getElementById("gameContent");
+
+      if (subMode === 0) {
+        const countTarget = Math.floor(Math.random() * 8) + 2; // 2 to 9
+        const emoji = pickRandom(COUNT_EMOJIS);
+        let tapped = 0;
+        const choices = shuffle([
+          countTarget,
+          ...shuffle([1,2,3,4,5,6,7,8,9,10].filter(n => n !== countTarget)).slice(0, 3)
+        ]);
+        const prompt = `Conta quantos desenhos existem e escolhe o número certo.`;
+        speak(prompt);
+
+        container.innerHTML = `
+          <div class="prompt-box">
+            <h2 class="prompt-title">Conta com atenção!</h2>
+            <p class="prompt-sub">Podes tocar em cada desenho enquanto contas</p>
+          </div>
+          <div class="count-arena" id="countArena">
+            ${Array.from({ length: countTarget }).map(() => `<div class="count-item">${emoji}</div>`).join("")}
+          </div>
+          <div class="options-grid" id="numChoices"></div>
+        `;
+
+        document.querySelectorAll(".count-item").forEach(el => {
+          el.onclick = () => {
+            if (!el.classList.contains("counted")) {
+              el.classList.add("counted");
+              tapped++;
+              playTone("chime");
+              speak(String(tapped));
+            }
+          };
+        });
+
+        const grid = document.getElementById("numChoices");
+        choices.forEach(num => {
+          const btn = document.createElement("button");
+          btn.className = "choice-btn";
+          btn.textContent = num;
+          btn.onclick = () => {
+            if (roundSolved) return;
+            recordAttempt("numbers");
+            if (num === countTarget) {
+              btn.classList.add("correct");
+              rewardSuccess("numbers", `Certo! São ${countTarget}!`);
+            } else {
+              handleWrongChoice(btn, "numbers");
+            }
+          };
+          grid.appendChild(btn);
+        });
+        return;
+      }
+
+      if (subMode === 1) {
+        const a = Math.floor(Math.random() * 4) + 1;
+        const b = Math.floor(Math.random() * 4) + 1;
+        const sum = a + b;
+        const choices = shuffle([sum, ...shuffle([2,3,4,5,6,7,8,9].filter(n => n !== sum)).slice(0, 3)]);
+        const prompt = `Quanto é ${a} mais ${b}?`;
+        speak(prompt);
+
+        container.innerHTML = `
+          <div class="prompt-box">
+            <h2 class="prompt-title">Junta os tesouros!</h2>
+            <div class="big-clue">
+              <span>${"⭐".repeat(a)}</span>
+              <span style="font-size:2.4rem;">+</span>
+              <span>${"⭐".repeat(b)}</span>
+            </div>
+            <p class="prompt-sub" style="font-size:1.3rem; font-weight:700; color:var(--ink);">${a} + ${b} = ?</p>
+          </div>
+          <div class="options-grid" id="sumChoices"></div>
+        `;
+
+        const grid = document.getElementById("sumChoices");
+        choices.forEach(num => {
+          const btn = document.createElement("button");
+          btn.className = "choice-btn";
+          btn.textContent = num;
+          btn.onclick = () => {
+            if (roundSolved) return;
+            recordAttempt("numbers");
+            if (num === sum) {
+              btn.classList.add("correct");
+              rewardSuccess("numbers", `Fantástico! ${a} mais ${b} são ${sum}!`);
+            } else {
+              handleWrongChoice(btn, "numbers");
+            }
+          };
+          grid.appendChild(btn);
+        });
+        return;
+      }
+
+      // Sequence
+      const start = Math.floor(Math.random() * 7) + 1;
+      const answer = start + 2;
+      const choices = shuffle([answer, ...shuffle([1,2,3,4,5,6,7,8,9,10].filter(n => n !== answer)).slice(0, 3)]);
+      const prompt = `Qual é o número que falta? ${start}, ${start + 1}, e depois?`;
+      speak(prompt);
+
+      container.innerHTML = `
+        <div class="prompt-box">
+          <h2 class="prompt-title">Completa a sequência</h2>
+          <div class="big-clue" style="font-size:2.6rem;">
+            <span>${start}</span> • <span>${start + 1}</span> • <span style="color:var(--pink);">?</span>
+          </div>
+        </div>
+        <div class="options-grid" id="seqChoices"></div>
+      `;
+
+      const grid = document.getElementById("seqChoices");
+      choices.forEach(num => {
+        const btn = document.createElement("button");
+        btn.className = "choice-btn";
+        btn.textContent = num;
+        btn.onclick = () => {
+          if (roundSolved) return;
+          recordAttempt("numbers");
+          if (num === answer) {
+            btn.classList.add("correct");
+            rewardSuccess("numbers", `Muito bem! Depois de ${start + 1} vem o ${answer}!`);
+          } else {
+            handleWrongChoice(btn, "numbers");
+          }
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    // --- World 3: Differences & Odd One Out ---
+    function renderDiffRound() {
+      const container = document.getElementById("gameContent");
+
+      if (roundCount % 2 === 1) {
+        const scene = pickRandom(DIFF_SCENES);
+        const diffMap = new Map(scene.diffs.map(d => [d.idx, d.alt]));
+        const foundSet = new Set();
+        speak(scene.title);
+
+        container.innerHTML = `
+          <div class="prompt-box">
+            <h2 class="prompt-title">${scene.title}</h2>
+            <p class="prompt-sub">Toca nos desenhos que são diferentes no Quadro B</p>
+          </div>
+          <div class="diff-boards">
+            <div class="diff-panel">
+              <div class="diff-panel-label">Quadro A</div>
+              <div class="diff-grid">
+                ${scene.base.map(em => `<div class="diff-cell" style="cursor:default;">${em}</div>`).join("")}
+              </div>
+            </div>
+            <div class="diff-panel">
+              <div class="diff-panel-label">Quadro B</div>
+              <div class="diff-grid" id="diffRightGrid">
+                ${scene.base.map((em, idx) => {
+                  const val = diffMap.has(idx) ? diffMap.get(idx) : em;
+                  return `<div class="diff-cell" data-idx="${idx}">${val}</div>`;
+                }).join("")}
+              </div>
+            </div>
+          </div>
+          <div class="diff-progress" id="diffCounter">Diferenças encontradas: 0 / 3</div>
+        `;
+
+        document.querySelectorAll("#diffRightGrid .diff-cell").forEach(cell => {
+          cell.onclick = () => {
+            if (roundSolved) return;
+            const idx = Number(cell.dataset.idx);
+            recordAttempt("diff");
+            if (diffMap.has(idx)) {
+              if (!foundSet.has(idx)) {
+                foundSet.add(idx);
+                cell.classList.add("found");
+                playTone("chime");
+                document.getElementById("diffCounter").textContent = `Diferenças encontradas: ${foundSet.size} / 3`;
+                if (foundSet.size === 3) {
+                  rewardSuccess("diff", "Encontraste as 3 diferenças! Tens olhos de lince!");
+                } else {
+                  setFeedback(`Boa! Já encontraste ${foundSet.size} de 3!`, "good");
+                }
+              }
+            } else {
+              cell.classList.add("wrong");
+              playTone("soft");
+              setTimeout(() => cell.classList.remove("wrong"), 350);
+            }
+          };
+        });
+        return;
+      }
+
+      const odd = pickRandom(ODD_ONE_OUT);
+      speak(odd.prompt);
+
+      container.innerHTML = `
+        <div class="prompt-box">
+          <h2 class="prompt-title">${odd.prompt}</h2>
+          <p class="prompt-sub">Observa bem todos os desenhos</p>
+        </div>
+        <div class="options-grid" id="oddChoices"></div>
+      `;
+
+      const grid = document.getElementById("oddChoices");
+      odd.items.forEach((em, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "choice-btn";
+        btn.style.fontSize = "2.8rem";
+        btn.textContent = em;
+        btn.onclick = () => {
+          if (roundSolved) return;
+          recordAttempt("diff");
+          if (idx === odd.answer) {
+            btn.classList.add("correct");
+            rewardSuccess("diff", "Acertaste em cheio! Reparas em tudo!");
+          } else {
+            handleWrongChoice(btn, "diff");
+          }
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    // --- Init ---
+    renderHeader();
+    if (!state.name) {
+      setTimeout(() => openProfileModal(), 450);
+    }
+  </script>
+</body>
+</html>
