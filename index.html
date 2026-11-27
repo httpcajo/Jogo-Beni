@@ -7,6 +7,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Aventura Mágica" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
   <title>Aventura Mágica — Aprender a Brincar</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -29,7 +32,6 @@
       --radius-md: 20px;
       --radius-sm: 14px;
       --shadow: 0 10px 28px rgba(92, 63, 217, 0.12);
-      --shadow-btn: 0 6px 0 rgba(43, 38, 64, 0.14);
     }
 
     * {
@@ -60,7 +62,6 @@
       z-index: 2;
     }
 
-    /* Top Bar */
     .topbar {
       display: flex;
       align-items: center;
@@ -175,7 +176,6 @@
       place-items: center;
     }
 
-    /* Hero Banner */
     .hero {
       background: var(--card);
       border-radius: var(--radius-lg);
@@ -207,9 +207,7 @@
       line-height: 1.15;
     }
 
-    .hero h1 span {
-      color: var(--pink);
-    }
+    .hero h1 span { color: var(--pink); }
 
     .hero p {
       margin: 0;
@@ -230,7 +228,6 @@
       50% { transform: translateY(-8px) rotate(3deg); }
     }
 
-    /* Worlds Grid */
     .worlds-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -300,7 +297,6 @@
       color: var(--primary-dark);
     }
 
-    /* Game Stage */
     .stage {
       display: none;
       background: var(--card);
@@ -380,7 +376,6 @@
       margin: 0;
     }
 
-    /* Visual Cue */
     .big-clue {
       font-size: clamp(3.6rem, 9vw, 5.2rem);
       line-height: 1.15;
@@ -424,12 +419,6 @@
       min-height: 92px;
     }
 
-    .choice-btn small {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--muted);
-    }
-
     .choice-btn:hover { transform: translateY(-3px); border-color: var(--primary); }
     .choice-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #E6E0FF; }
 
@@ -452,7 +441,6 @@
       75% { transform: translateX(7px); }
     }
 
-    /* Word Builder */
     .word-slots {
       display: flex;
       justify-content: center;
@@ -480,7 +468,6 @@
       border-color: var(--primary);
     }
 
-    /* Counting Items */
     .count-arena {
       display: flex;
       flex-wrap: wrap;
@@ -529,7 +516,6 @@
       place-items: center;
     }
 
-    /* Spot the Difference Scenes */
     .diff-boards {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -597,7 +583,6 @@
       margin-top: 8px;
     }
 
-    /* Feedback Banner */
     .feedback-bar {
       margin-top: 20px;
       min-height: 54px;
@@ -614,15 +599,8 @@
       color: var(--muted);
     }
 
-    .feedback-bar.good {
-      background: #D9FFF0;
-      color: #085E3C;
-    }
-
-    .feedback-bar.try-again {
-      background: #FFF4D6;
-      color: #7D5200;
-    }
+    .feedback-bar.good { background: #D9FFF0; color: #085E3C; }
+    .feedback-bar.try-again { background: #FFF4D6; color: #7D5200; }
 
     .next-btn {
       border: none;
@@ -640,7 +618,6 @@
 
     .next-btn.show { display: inline-flex; align-items: center; gap: 6px; }
 
-    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -667,10 +644,7 @@
       animation: popIn 0.2s ease;
     }
 
-    .modal-card h3 {
-      margin: 0 0 10px;
-      font-size: 1.45rem;
-    }
+    .modal-card h3 { margin: 0 0 10px; font-size: 1.45rem; }
 
     .field-label {
       display: block;
@@ -848,7 +822,6 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- Top Bar -->
     <header class="topbar">
       <div class="child-badge" onclick="openProfileModal()" title="Editar perfil">
         <div class="avatar-circle" id="topAvatar">🦄</div>
@@ -867,7 +840,6 @@
       </div>
     </header>
 
-    <!-- Home View -->
     <main id="homeView">
       <section class="hero">
         <div>
@@ -901,7 +873,6 @@
       </section>
     </main>
 
-    <!-- Game Stage -->
     <section class="stage" id="gameStage">
       <div class="stage-header">
         <button class="back-btn" onclick="goHome()">🏠 Início</button>
@@ -918,7 +889,6 @@
     </section>
   </div>
 
-  <!-- Profile Modal -->
   <div class="modal-backdrop" id="profileModal">
     <div class="modal-card">
       <div class="modal-close-row">
@@ -935,7 +905,6 @@
     </div>
   </div>
 
-  <!-- Stickers Modal -->
   <div class="modal-backdrop" id="stickersModal">
     <div class="modal-card">
       <div class="modal-close-row">
@@ -947,7 +916,6 @@
     </div>
   </div>
 
-  <!-- Parent Gate & Dashboard Modal -->
   <div class="modal-backdrop" id="parentModal">
     <div class="modal-card">
       <div class="modal-close-row">
@@ -982,66 +950,30 @@
     </div>
   </div>
 
-  <!-- Install Instructions Modal -->
   <div class="modal-backdrop" id="installModal">
     <div class="modal-card">
       <div class="modal-close-row">
         <h3>📲 Instalar Aventura Mágica</h3>
         <button class="x-btn" onclick="closeModal('installModal')">✕</button>
       </div>
-      <p style="color:var(--muted); margin-top:4px;">Podes colocar esta aplicação no ecrã inicial do tablet, telemóvel ou computador:</p>
+      <p style="color:var(--muted); margin-top:4px;">Para instalar esta app no ecrã inicial:</p>
       <ul class="install-steps">
-        <li><strong>No iPad ou iPhone (Safari):</strong> Toca no botão de <strong>Partilhar</strong> (quadrado com seta para cima) e escolhe <strong>Adicionar ao Ecrã Principal</strong>.</li>
-        <li><strong>No Android ou Chrome:</strong> Abre o menu <strong>⋮</strong> (três pontos) e toca em <strong>Instalar aplicação</strong> ou <strong>Adicionar ao ecrã principal</strong>.</li>
-        <li><strong>Nota:</strong> Se abriste o ficheiro diretamente do computador, alojá-lo num servidor simples ou no <strong>GitHub Pages</strong> faz a instalação funcionar como app nativa em qualquer dispositivo.</li>
+        <li><strong>No iPad ou iPhone (Safari):</strong> Toca no ícone de <strong>Partilhar</strong> (quadrado com seta para cima) e escolhe <strong>Adicionar ao Ecrã Principal</strong>.</li>
+        <li><strong>No Android ou PC (Chrome / Edge):</strong> Toca no ícone de instalação na barra de endereço (lado direito) ou abre o menu <strong>⋮</strong> e escolhe <strong>Instalar Aventura Mágica</strong>.</li>
+        <li><strong>Nota:</strong> A instalação funciona quando acedes através do endereço <strong>HTTPS</strong> do GitHub Pages (não funciona abrindo o ficheiro diretamente do disco).</li>
       </ul>
       <button class="primary-btn" onclick="closeModal('installModal')">Percebido!</button>
     </div>
   </div>
 
   <script>
-    // --- PWA Manifest & Service Worker Injection (works over http/https/GitHub Pages) ---
-    (function setupPWA() {
-      const iconSvg = encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="44" fill="#7C5DFA"/><circle cx="96" cy="96" r="64" fill="#FFF6FB"/><text x="96" y="122" font-size="80" text-anchor="middle">🦄</text></svg>`);
-      const manifest = {
-        name: "Aventura Mágica — Jogos Educativos",
-        short_name: "Aventura Mágica",
-        start_url: ".",
-        display: "standalone",
-        background_color: "#FFF6FB",
-        theme_color: "#7C5DFA",
-        icons: [{ src: `data:image/svg+xml,${iconSvg}`, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" }]
-      };
-      const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
-      const link = document.createElement("link");
-      link.rel = "manifest";
-      link.href = URL.createObjectURL(blob);
-      document.head.appendChild(link);
+    // Registo do Service Worker real (./sw.js)
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
 
-      if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
-        const swCode = `
-          const CACHE = "aventura-magica-v1";
-          self.addEventListener("install", e => {
-            e.waitUntil(caches.open(CACHE).then(c => c.addAll(["./"])));
-            self.skipWaiting();
-          });
-          self.addEventListener("fetch", e => {
-            if (e.request.method !== "GET") return;
-            e.respondWith(
-              caches.match(e.request).then(cached => cached || fetch(e.request).then(res => {
-                const copy = res.clone();
-                caches.open(CACHE).then(c => c.put(e.request, copy));
-                return res;
-              }).catch(() => cached))
-            );
-          });
-        `;
-        const swBlob = new Blob([swCode], { type: "application/javascript" });
-        navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
-      }
-    })();
-
-    // --- State Management ---
     const AVATARS = ["🦄", "🦊", "🐱", "🐰", "🐼", "⭐", "🦋", "🐢"];
     const STICKERS = [
       { id: "s1", icon: "🦄", name: "Unicórnio", cost: 2 },
@@ -1069,7 +1001,6 @@
     let state = loadState();
     let deferredInstallPrompt = null;
     let currentWorld = null;
-    let currentRoundData = null;
     let currentPromptText = "";
     let roundSolved = false;
     let roundCount = 0;
@@ -1108,7 +1039,6 @@
       document.getElementById("soundToggleBtn").textContent = state.sound ? "🔊" : "🔇";
     }
 
-    // --- Sound & Speech (PT-PT friendly) ---
     function toggleSound() {
       state.sound = !state.sound;
       saveState();
@@ -1172,7 +1102,6 @@
       }
     }
 
-    // --- Navigation & Modals ---
     function startWorld(world) {
       currentWorld = world;
       roundCount = 0;
@@ -1187,13 +1116,8 @@
       document.getElementById("homeView").style.display = "block";
     }
 
-    function openModal(id) {
-      document.getElementById(id).classList.add("open");
-    }
-
-    function closeModal(id) {
-      document.getElementById(id).classList.remove("open");
-    }
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
 
     function openProfileModal() {
       document.getElementById("childNameInput").value = state.name || "";
@@ -1220,8 +1144,7 @@
       saveState();
       closeModal("profileModal");
       playTone("win");
-      const msg = val ? `Olá, ${val}! Que aventura gira!` : "Perfil guardado!";
-      speak(msg);
+      speak(val ? `Olá, ${val}! Que aventura gira!` : "Perfil guardado!");
     }
 
     function openStickersModal() {
@@ -1241,7 +1164,6 @@
       openModal("stickersModal");
     }
 
-    // --- Parent Gate & Stats ---
     function openParentGate() {
       const a = Math.floor(Math.random() * 6) + 4;
       const b = Math.floor(Math.random() * 6) + 3;
@@ -1291,10 +1213,17 @@
       }
     }
 
-    // --- PWA Install ---
     window.addEventListener("beforeinstallprompt", (e) => {
       e.preventDefault();
       deferredInstallPrompt = e;
+      const btn = document.getElementById("installBtn");
+      if (btn) btn.style.display = "inline-flex";
+    });
+
+    window.addEventListener("appinstalled", () => {
+      deferredInstallPrompt = null;
+      const btn = document.getElementById("installBtn");
+      if (btn) btn.style.display = "none";
     });
 
     function handleInstallClick() {
@@ -1308,7 +1237,6 @@
       }
     }
 
-    // --- Learning Activities Content ---
     const WORD_BANK = [
       { word: "SOL", emoji: "☀️", hint: "Brilha no céu de dia" },
       { word: "LUA", emoji: "🌙", hint: "Aparece à noite" },
@@ -1360,9 +1288,7 @@
       { prompt: "Qual é que voa no céu?", items: ["🐢", "🦋", "🐟", "🦀"], answer: 1 }
     ];
 
-    function pickRandom(arr) {
-      return arr[Math.floor(Math.random() * arr.length)];
-    }
+    function pickRandom(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
 
     function shuffle(arr) {
       const copy = [...arr];
@@ -1426,7 +1352,6 @@
       setTimeout(() => btn.classList.remove("wrong"), 400);
     }
 
-    // --- World 1: Letters ---
     function renderLettersRound() {
       const cleanName = (state.name || "").replace(/[^A-Za-zÀ-ÿ]/g, "").toUpperCase();
       const mode = (cleanName.length >= 2 && cleanName.length <= 7 && roundCount % 2 === 0) ? "name" : "startLetter";
@@ -1436,8 +1361,7 @@
         const targetLetters = cleanName.split("");
         let builtIndex = 0;
         const pool = shuffle([...targetLetters, ...shuffle(ALL_LETTERS).slice(0, 3)]);
-        const prompt = `Vamos escrever o teu nome, ${state.name.trim()}! Toca nas letras pela ordem certa.`;
-        speak(prompt);
+        speak(`Vamos escrever o teu nome, ${state.name.trim()}! Toca nas letras pela ordem certa.`);
 
         container.innerHTML = `
           <div class="prompt-box">
@@ -1481,8 +1405,7 @@
       const firstLetter = item.word[0];
       const distractors = shuffle(ALL_LETTERS.filter(l => l !== firstLetter)).slice(0, 3);
       const choices = shuffle([firstLetter, ...distractors]);
-      const prompt = `Com que letra começa ${item.word}? ${item.hint}.`;
-      speak(prompt);
+      speak(`Com que letra começa ${item.word}? ${item.hint}.`);
 
       container.innerHTML = `
         <div class="prompt-box">
@@ -1512,21 +1435,19 @@
       });
     }
 
-    // --- World 2: Numbers ---
     function renderNumbersRound() {
       const subMode = roundCount % 3;
       const container = document.getElementById("gameContent");
 
       if (subMode === 0) {
-        const countTarget = Math.floor(Math.random() * 8) + 2; // 2 to 9
+        const countTarget = Math.floor(Math.random() * 8) + 2;
         const emoji = pickRandom(COUNT_EMOJIS);
         let tapped = 0;
         const choices = shuffle([
           countTarget,
           ...shuffle([1,2,3,4,5,6,7,8,9,10].filter(n => n !== countTarget)).slice(0, 3)
         ]);
-        const prompt = `Conta quantos desenhos existem e escolhe o número certo.`;
-        speak(prompt);
+        speak("Conta quantos desenhos existem e escolhe o número certo.");
 
         container.innerHTML = `
           <div class="prompt-box">
@@ -1575,8 +1496,7 @@
         const b = Math.floor(Math.random() * 4) + 1;
         const sum = a + b;
         const choices = shuffle([sum, ...shuffle([2,3,4,5,6,7,8,9].filter(n => n !== sum)).slice(0, 3)]);
-        const prompt = `Quanto é ${a} mais ${b}?`;
-        speak(prompt);
+        speak(`Quanto é ${a} mais ${b}?`);
 
         container.innerHTML = `
           <div class="prompt-box">
@@ -1611,12 +1531,10 @@
         return;
       }
 
-      // Sequence
       const start = Math.floor(Math.random() * 7) + 1;
       const answer = start + 2;
       const choices = shuffle([answer, ...shuffle([1,2,3,4,5,6,7,8,9,10].filter(n => n !== answer)).slice(0, 3)]);
-      const prompt = `Qual é o número que falta? ${start}, ${start + 1}, e depois?`;
-      speak(prompt);
+      speak(`Qual é o número que falta? ${start}, ${start + 1}, e depois?`);
 
       container.innerHTML = `
         <div class="prompt-box">
@@ -1647,7 +1565,6 @@
       });
     }
 
-    // --- World 3: Differences & Odd One Out ---
     function renderDiffRound() {
       const container = document.getElementById("gameContent");
 
@@ -1740,7 +1657,6 @@
       });
     }
 
-    // --- Init ---
     renderHeader();
     if (!state.name) {
       setTimeout(() => openProfileModal(), 450);

@@ -1,0 +1,19 @@
+{
+  "name": "Aventura Mágica — Jogos Educativos",
+  "short_name": "Aventura Mágica",
+  "description": "Aplicação educativa interativa para crianças aprenderem letras, números e diferenças a brincar.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FFF6FB",
+  "theme_color": "#7C5DFA",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
